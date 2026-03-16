@@ -1,0 +1,18 @@
+mcp_servers:
+  weather:
+    args:
+    - run
+    - -i
+    - --rm
+    - -e
+    - ENABLED_TOOLS=all
+    - mcp/weather
+    command: docker
+    transport: stdio
+model:
+  api_key: $DEEPINFRA_API_KEY
+  name: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B
+  temperature: 0.5
+  url: https://api.deepinfra.com/v1/openai
+system_prompt: You are a helpful assistant
+tool_prompt_hints: {}
